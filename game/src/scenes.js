@@ -90,7 +90,7 @@ function gelasKopi(x, y, s, uap) {
 function pisang(x, y, s, n) {
   let out = L(x, y - 44 * s, x, y - 14 * s, "#5d7a2a", 9 * s);
   for (let i = 0; i < n; i++) {
-    const a = -0.9 + i * (1.8 / Math.max(1, n - 1 || 1));
+    const a = -0.72 + i * (1.44 / Math.max(1, n - 1 || 1));
     const dx = Math.sin(a) * 52 * s, dy = Math.cos(a) * 58 * s;
     out += P(`M ${x} ${y - 16 * s} Q ${x + dx * 1.25} ${y + dy * 0.45} ${x + dx} ${y + dy} Q ${x + dx * 0.45} ${y + dy * 0.55} ${x - 6 * s} ${y - 6 * s} Z`, i % 2 ? "#f7c948" : "#ffd95e");
   }
@@ -139,21 +139,21 @@ function paintMejaDepan(b, p) {
   if (!b) s += stoples(280, 262, 0.95, "#f4b942", "#e8b96a");
   else s += R(252, 296, 58, 26, 6, "#8a5a33"); // nampan kosong
   // Tandan pisang gantung (perbedaan 5: 5 -> 3)
-  s += pisang(412, 262, 1.05, b ? 3 : 5);
+  s += pisang(392, 262, 1.05, b ? 3 : 5);
   // Hiasan: untaian cabai + bawang di kanan rak
   for (let i = 0; i < 4; i++) s += E(556, 262 + i * 30, 13, 20, i % 2 ? "#d63c2a" : "#e2603a");
   // Meja counter
   s += R(0, 452, 620, 208, 0, `url(#${p}counter)`, "none", 0) + R(0, 438, 620, 26, 8, "#a06a3a");
   for (let i = 0; i < 6; i++) s += L(20 + i * 104, 486, 20 + i * 104, 640, "#5a3418", 5);
   // Teko besar (perbedaan 3: warna + bentuk tutup)
-  s += teko(128, 378, 1.15, b ? "#2a6fb5" : "#c94f38", b ? "tri" : "round");
+  s += teko(124, 378, 1.15, b ? "#2a6fb5" : "#c94f38", b ? "tri" : "round");
   // Gelas kopi kedua (tetap) + piring gorengan tengah
   s += gelasKopi(268, 402, 0.9, true);
   s += E(372, 428, 66, 20, "#eaf6f2");
   for (let i = 0; i < 4; i++) s += E(332 + i * 27, 414 - (i % 2) * 12, 24, 16, i % 2 ? "#d99a4e" : "#c47f35");
   // Kucing di counter kanan (perbedaan 4: hilang)
   if (!b) s += kucing(508, 372, 1.0, "#e88f4a", CREAM);
-  else s += E(508, 432, 62, 18, "#7a4a22") + R(462, 398, 92, 34, 10, "#a06a3a"); // keranjang kosong
+  else s += E(508, 432, 54, 18, "#7a4a22") + R(462, 398, 92, 34, 10, "#a06a3a"); // keranjang kosong
   // Keranjang roti kiri bawah (perbedaan 8: penuh/kosong)
   s += P("M 52 596 L 176 596 L 158 650 L 70 650 Z", "#b5713a");
   if (!b) for (let i = 0; i < 3; i++) s += E(84 + i * 32, 584, 26, 18, i % 2 ? "#e8b96a" : "#d99a4e");
@@ -190,10 +190,10 @@ function paintGerobak(b, p) {
   s += R(0, 478, 620, 182, 0, "#7a6a5e", "none", 0) + R(0, 478, 620, 14, 0, "#9a8a7a", "none", 0);
   for (let i = 0; i < 5; i++) s += R(30 + i * 128, 586, 64, 12, 6, "#e8dcc8", "none", 0);
   // Payung gerobak (perbedaan 1: warna bidang besar)
-  const umb = b ? "#2a6fb5" : "#c94f38";
   for (let i = 0; i < 6; i++) {
     const x0 = 96 + i * 72;
-    s += P(`M 312 96 L ${x0} 196 Q ${x0 + 36} 220 ${x0 + 72} 196 Z`, i % 2 ? CREAM : umb);
+    const fill = i === 2 && b ? "#2a6fb5" : i === 3 && b ? "#7ab5e0" : i % 2 ? CREAM : "#c94f38";
+    s += P(`M 312 96 L ${x0} 196 Q ${x0 + 36} 220 ${x0 + 72} 196 Z`, fill);
   }
   s += L(312, 96, 312, 330, "#6b3f1f", 8) + C(312, 88, 12, "#f4b942");
   // Badan gerobak
@@ -256,13 +256,13 @@ function paintInterior(b, p) {
   s += L(508, 238, 508, 388, INK, 4) + L(438, 313, 578, 313, INK, 4);
   s += P("M 486 442 L 496 396 L 536 396 L 546 442 Z", "#c94f38");
   s += C(516, 378, 26, "#3f7a3a") + C(492, 392, 18, "#4c8a42") + C(540, 392, 18, "#35702f");
-  if (!b) s += C(500, 366, 11, "#e2607a") + C(532, 360, 11, "#d63c2a") + C(516, 388, 11, "#f4b942");
+  if (!b) s += C(506, 366, 11, "#e2607a") + C(538, 360, 11, "#d63c2a") + C(522, 388, 11, "#f4b942");
   // Radio di rak kiri (perbedaan 3: hilang, ganti tumpukan buku)
   s += R(28, 356, 210, 15, 6, "#6b3f1f");
   if (!b) {
     s += R(52, 276, 128, 82, 14, "#c94f38") + C(88, 317, 26, "#38220f") + C(88, 317, 15, "#e8b96a")
       + R(126, 292, 42, 20, 6, "#ffe9bd") + C(136, 336, 9, "#f4b942") + C(160, 336, 9, "#f4b942")
-      + L(168, 276, 226, 214, INK, 5) + C(228, 212, 7, INK, "none", 0);
+      + L(168, 276, 222, 220, INK, 5) + C(222, 220, 6, INK, "none", 0);
   } else {
     s += R(58, 322, 110, 34, 6, "#2a6fb5") + R(68, 290, 92, 32, 6, "#f4b942") + R(78, 260, 74, 30, 6, "#3f7a3a");
   }
@@ -274,9 +274,10 @@ function paintInterior(b, p) {
   s += shadow(300, 628, 150);
   s += E(300, 516, 118, 26, "#a06a3a") + R(288, 516, 24, 96, 8, "#6b3f1f") + E(300, 620, 62, 14, "#6b3f1f");
   s += gelasKopi(262, 478, 0.85, true) + teko(348, 472, 0.62, "#1f6f6b", "round");
+  s += R(126, 524, 16, 92, 6, "#6b3f1f") + R(186, 524, 16, 92, 6, "#6b3f1f") + R(112, 524, 100, 18, 8, "#a06a3a");
   if (!b) {
-    s += R(118, 452, 18, 130, 8, "#8a5a33") + R(118, 452, 86, 18, 8, "#8a5a33") + R(118, 508, 86, 16, 8, "#8a5a33")
-      + R(126, 524, 16, 92, 6, "#6b3f1f") + R(186, 524, 16, 92, 6, "#6b3f1f") + R(112, 524, 100, 18, 8, "#a06a3a");
+    s += R(118, 452, 18, 74, 8, "#8a5a33") + R(186, 452, 18, 74, 8, "#8a5a33")
+      + R(118, 452, 86, 18, 8, "#8a5a33") + R(118, 488, 86, 16, 8, "#8a5a33");
   }
   // Lampu meja kanan (perbedaan 7: menyala/padam)
   s += R(452, 560, 110, 16, 7, "#6b3f1f") + R(464, 576, 14, 66, 5, "#6b3f1f") + R(536, 576, 14, 66, 5, "#6b3f1f");
@@ -289,9 +290,9 @@ function paintInterior(b, p) {
   if (!b) {
     s += E(150, 600, 62, 30, "#e8e2d4") + C(204, 588, 26, "#e8e2d4")
       + P("M 188 570 L 184 546 L 204 560 Z", "#e8e2d4") + P("M 216 568 L 224 546 L 232 566 Z", "#e8e2d4")
-      + P("M 92 606 Q 58 592 66 564", "none", "#e8e2d4", 13)
+      + P("M 92 606 Q 72 592 78 566", "none", "#e8e2d4", 13)
       + P("M 192 590 Q 200 596 208 590", "none", INK, 3.5)
-      + T(150, 552, "z z", 30, "#ffe9bd");
+      + T(108, 578, "z z", 28, "#ffe9bd");
   }
   return s;
 }
@@ -328,7 +329,7 @@ function paintEtalase(b, p) {
   // Rak bawah: tempe mendoan (perbedaan 8: 3 -> 5 lembar menumpuk lebih tinggi)
   s += E(140, 532, 96, 18, "#eaf6f2");
   const sheets = b ? 5 : 3;
-  for (let i = 0; i < sheets; i++) s += gorengan(140, 500 - i * 26, 0.95, "sheet", i % 2 ? "#e8b96a" : "#d99a4e");
+  for (let i = 0; i < sheets; i++) s += gorengan(140, 500 - i * 21, 0.95, "sheet", i % 2 ? "#e8b96a" : "#d99a4e");
   // Tag harga (perbedaan 7: angka)
   s += L(322, 382, 322, 404, INK, 4) + R(258, 404, 128, 74, 12, b ? "#2a6fb5" : "#c94f38")
     + T(322, 456, b ? "2RB" : "5RB", 48, "#fff3d6");
@@ -444,7 +445,7 @@ function paintTerasSenja(b, p) {
   // Perbedaan 4: sepeda vs tumpukan peti
   if (!b) s += sepeda(135, 348, 1.02);
   else {
-    s += shadow(135, 424, 104)
+    s += shadow(135, 411, 106)
       + R(48, 352, 118, 72, 8, "#a06a3a") + L(48, 388, 166, 388, "#6b3f1f", 6) + L(107, 352, 107, 424, "#6b3f1f", 6)
       + R(84, 286, 104, 66, 8, "#b5713a") + L(84, 319, 188, 319, "#6b3f1f", 6)
       + R(150, 368, 82, 56, 8, "#8a5a33") + L(150, 396, 232, 396, "#5f3a1c", 6);
@@ -455,7 +456,7 @@ function paintTerasSenja(b, p) {
   s += shadow(318, 640, 168) + E(318, 562, 168, 30, "#a06a3a") + E(318, 554, 168, 30, "#c98a4e")
     + R(304, 576, 28, 58, 9, "#6b3f1f") + E(318, 640, 74, 14, "#6b3f1f");
   // Perbedaan 7: teko merah tutup bulat vs biru tutup segitiga
-  s += teko(225, 498, 1.02, b ? "#2a6fb5" : "#c94f38", b ? "tri" : "round");
+  s += teko(240, 515, 0.9, b ? "#2a6fb5" : "#c94f38", b ? "tri" : "round");
   // Piring gorengan tetap di tengah meja
   s += E(318, 548, 52, 15, "#eaf6f2");
   for (let i = 0; i < 3; i++) s += E(292 + i * 27, 538 - (i % 2) * 9, 21, 14, i % 2 ? "#d99a4e" : "#c47f35");
@@ -479,75 +480,75 @@ export const SCENES = [
     id: "meja-depan", title: "Meja Depan", sub: "Counter pagi, teko pertama mendidih",
     paint: paintMejaDepan, time: 150,
     diffs: [
-      D("lampu", "Lampu gantung menyala / padam", 92, 130, 124, 160),
-      D("papan-menu", "Papan menu KOPI / TEH", 310, 124, 190, 92),
-      D("jendela", "Tirai jendela terbuka / tertutup", 523, 152, 122, 140),
-      D("stoples", "Stoples ketiga ada / hilang", 280, 262, 76, 112),
-      D("pisang", "Tandan pisang 5 / 3 buah", 398, 262, 90, 150),
-      D("teko", "Teko merah tutup bulat / biru tutup segitiga", 130, 355, 216, 166),
-      D("kucing", "Kucing di counter ada / hilang", 515, 360, 140, 190),
-      D("keranjang-roti", "Keranjang roti penuh / kosong", 114, 615, 140, 90),
-      D("gelas-depan", "Gelas kopi depan ada / hilang", 322, 530, 100, 170),
+      D("lampu", "Lampu gantung menyala / padam", 92, 130, 140, 160),
+      D("papan-menu", "Papan menu KOPI / TEH", 310, 124, 196, 98),
+      D("jendela", "Tirai jendela terbuka / tertutup", 523, 152, 128, 146),
+      D("stoples", "Stoples ketiga ada / hilang", 280, 262, 82, 124),
+      D("pisang", "Tandan pisang 5 / 3 buah", 392, 282, 104, 120),
+      D("teko", "Teko merah tutup bulat / biru tutup segitiga", 128, 355, 220, 174),
+      D("kucing", "Kucing di counter ada / hilang", 526, 365, 156, 180),
+      D("keranjang-roti", "Keranjang roti penuh / kosong", 114, 610, 140, 100),
+      D("gelas-depan", "Gelas kopi depan ada / hilang", 322, 530, 110, 180),
     ],
   },
   {
     id: "gerobak", title: "Gerobak Pasar", sub: "Payung warna-warni di tepi jalan",
     paint: paintGerobak, time: 150,
     diffs: [
-      D("payung", "Payung gerobak merah / biru", 312, 150, 140, 130),
+      D("payung", "Tengah payung gerobak merah-krem / biru", 312, 148, 152, 132),
       D("burung", "Burung di kabel 3 / 1 ekor", 475, 130, 170, 64),
       D("buah-pohon", "Buah di pohon ada / hilang", 555, 305, 120, 130),
-      D("teko-gerobak", "Teko di gerobak / gelas kopi", 410, 280, 140, 130),
-      D("papan-nama", "Papan nama KOPI / SOTO", 312, 419, 180, 66),
-      D("ember", "Ember biru / karung", 80, 540, 90, 130),
-      D("roda", "Roda besar berjari-jari / solid", 196, 522, 112, 112),
-      D("kucing-gerobak", "Kucing bawah gerobak ada / hilang", 322, 548, 140, 140),
-      D("bangku", "Bangku panjang ada / hilang", 524, 540, 160, 130),
+      D("teko-gerobak", "Teko di gerobak / gelas kopi", 410, 282, 148, 136),
+      D("papan-nama", "Papan nama KOPI / SOTO", 312, 419, 188, 74),
+      D("ember", "Ember biru / karung", 80, 535, 90, 160),
+      D("roda", "Roda besar berjari-jari / solid", 196, 522, 120, 120),
+      D("kucing-gerobak", "Kucing bawah gerobak ada / hilang", 335, 540, 140, 150),
+      D("bangku", "Bangku panjang ada / hilang", 524, 540, 160, 140),
     ],
   },
   {
     id: "interior", title: "Ruang Dalam", sub: "Kipas berputar, radio menyala",
     paint: paintInterior, time: 150,
     diffs: [
-      D("kipas", "Kipas langit-langit 3 / 4 bilah", 196, 68, 260, 100),
-      D("jam", "Jarum jam dinding berubah arah", 502, 128, 112, 112),
-      D("kalender", "Kalender 16 / 25", 334, 187, 92, 118),
-      D("radio", "Radio / tumpukan buku", 125, 310, 190, 170),
-      D("stoples-rak", "Stoples ketiga di rak ada / hilang", 452, 374, 64, 96),
-      D("bunga", "Bunga tanaman jendela ada / hilang", 520, 372, 64, 76),
-      D("kursi", "Kursi ada / hilang", 162, 500, 110, 110),
+      D("kipas", "Kipas langit-langit 3 / 4 bilah", 196, 68, 280, 110),
+      D("jam", "Jarum jam dinding berubah arah", 502, 128, 120, 120),
+      D("kalender", "Kalender 16 / 25", 334, 187, 100, 126),
+      D("radio", "Radio / tumpukan buku", 125, 305, 210, 190),
+      D("stoples-rak", "Stoples ketiga di rak ada / hilang", 452, 374, 76, 104),
+      D("bunga", "Bunga tanaman jendela ada / hilang", 524, 372, 64, 76),
+      D("kursi", "Kursi bersandaran / bangku tanpa sandaran", 162, 490, 120, 90),
       D("lampu-meja", "Lampu meja menyala / padam", 507, 505, 130, 150),
-      D("kucing-tidur", "Kucing tidur di karpet ada / hilang", 150, 600, 150, 80),
+      D("kucing-tidur", "Kucing tidur di karpet ada / hilang", 150, 595, 190, 110),
     ],
   },
   {
     id: "etalase", title: "Etalase Gorengan", sub: "Masih panas, baru diangkat",
     paint: paintEtalase, time: 150,
     diffs: [
-      D("bohlam", "Bohlam kanan menyala / padam", 524, 162, 72, 72),
-      D("pisang-goreng", "Pisang goreng 4 / 2 potong", 140, 300, 170, 130),
+      D("bohlam", "Bohlam kanan menyala / padam", 524, 162, 96, 96),
+      D("pisang-goreng", "Pisang goreng 4 / 2 potong", 140, 295, 204, 120),
       D("bakwan", "Bakwan ada / hilang", 322, 295, 120, 130),
       D("tahu", "Tahu segitiga / bulat", 500, 296, 120, 130),
       D("tempe", "Tempe mendoan 3 / 5 lembar", 140, 465, 140, 170),
       D("tag-harga", "Tag harga 5RB / 2RB", 322, 441, 128, 74),
-      D("capitan", "Capitan ada / hilang", 520, 475, 110, 140),
+      D("capitan", "Capitan ada / hilang", 515, 475, 140, 140),
       D("piring", "Tumpukan piring 3 / 1", 128, 605, 150, 90),
-      D("sambal", "Sambal merah+cabai / hijau", 322, 610, 170, 90),
+      D("sambal", "Sambal merah+cabai / hijau", 322, 600, 170, 120),
     ],
   },
   {
     id: "teras-senja", title: "Teras Senja", sub: "Kopi terakhir sebelum pasar tutup",
     paint: paintTerasSenja, time: 150,
     diffs: [
-      D("matahari", "Matahari / bulan sabit", 100, 105, 140, 140),
-      D("lampu-untai", "Lampu untaian 5 / 2 menyala", 310, 95, 260, 80),
-      D("papan-buka", "Papan oval BUKA / persegi SENJA", 515, 115, 150, 100),
-      D("lentera", "Lentera bulat menyala / persegi padam", 330, 255, 110, 140),
-      D("tandan", "Tandan pisang ada / hilang", 520, 285, 130, 150),
-      D("sepeda", "Sepeda / tumpukan peti", 135, 350, 220, 140),
-      D("teko-teras", "Teko merah tutup bulat / biru tutup segitiga", 225, 500, 170, 140),
-      D("gelas-teras", "Gelas kopi beruap ada / hilang", 405, 515, 96, 130),
-      D("kucing-teras", "Kucing teras ada / hilang", 530, 560, 140, 160),
+      D("matahari", "Matahari / bulan sabit", 100, 105, 160, 160),
+      D("lampu-untai", "Lampu untaian 5 / 2 menyala", 310, 105, 250, 110),
+      D("papan-buka", "Papan oval BUKA / persegi SENJA", 515, 115, 160, 110),
+      D("lentera", "Lentera bulat menyala / persegi padam", 330, 255, 140, 150),
+      D("tandan", "Tandan pisang ada / hilang", 520, 285, 140, 160),
+      D("sepeda", "Sepeda / tumpukan peti", 135, 350, 240, 160),
+      D("teko-teras", "Teko merah tutup bulat / biru tutup segitiga", 242, 505, 180, 150),
+      D("gelas-teras", "Gelas kopi beruap ada / hilang", 400, 500, 96, 180),
+      D("kucing-teras", "Kucing teras ada / hilang", 535, 555, 170, 180),
     ],
   },
 ];
