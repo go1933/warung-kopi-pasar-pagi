@@ -1,4 +1,4 @@
-# Warung Kopi Pasar Pagi
+# Morning Market Coffee Stall
 
 [![make.fun · best-spot-the-difference-game-20261216-0400](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/go1933/warung-kopi-pasar-pagi/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
@@ -10,7 +10,7 @@ cat left the counter, the menu board changed its word, and the bananas
 thinned out. Ring all nine differences in each of the five scenes before
 the coffee goes cold.
 
-![Warung Kopi Pasar Pagi cover](screenshots/1-cover.jpg)
+![Morning Market Coffee Stall cover](screenshots/1-cover.jpg)
 
 ## How to play
 
@@ -27,11 +27,11 @@ the coffee goes cold.
 
 ## The five scenes
 
-1. **Meja Depan** — the front counter, teapot, jars, and the cat.
-2. **Gerobak Kopi** — the coffee cart under its big umbrella.
-3. **Dalam Warung** — ceiling fan, wall clock, and the old radio.
-4. **Etalase Gorengan** — fried snacks behind glass, sambal below.
-5. **Teras Senja** — dusk terrace, bicycle, cat on the rail.
+1. **Front Counter** — teapot, jars, bananas, and the cat.
+2. **Coffee Cart** — under its big striped umbrella.
+3. **Inside the Stall** — ceiling fan, wall clock, and the old radio.
+4. **Snack Case** — fried snacks behind glass, chili sauce below.
+5. **Dusk Terrace** — bicycle, string lights, cat on the rail.
 
 Nine macro differences per scene, 2:30 on the clock each. Clear all five
 for a grade from C to S.

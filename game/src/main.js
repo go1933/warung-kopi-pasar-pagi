@@ -1,6 +1,6 @@
-// Warung Kopi Pasar Pagi — cari 9 perbedaan di lima adegan warung kopi pasar.
-// Klik perbedaan di panel mana pun; penanda cincin bernomor muncul di kedua
-// panel. Klik ulang yang sudah ketemu selalu gratis. Meleset -25 poin -5 detik.
+// Morning Market Coffee Stall — find 9 differences in five market scenes.
+// Click a difference in either panel; numbered rings appear on both.
+// Re-clicking a found difference is always free. A miss costs 25 points and 5 seconds.
 import { SCENES, PANEL_W, PANEL_H, sceneSvg, INK, CREAM } from "./scenes.js";
 
 const W = 1280, H = 800, HUD = 64, PANEL_Y = 72;
@@ -56,7 +56,7 @@ function startScene(i, restarting = false) {
   state.timeLeft = 150; state.phase = "play"; state.hintIdx = -1;
   if (restarting) state.score = state.levelStartScore;
   else state.levelStartScore = state.score;
-  say(`${SCENES[i].title} — temukan ${SCENES[i].diffs.length} perbedaan!`, 2600);
+  say(`${SCENES[i].title} — find ${SCENES[i].diffs.length} differences!`, 2600);
   draw();
 }
 
@@ -75,24 +75,24 @@ function pick(panel, x, y) {
 function mark(panel, x, y) {
   if (state.phase !== "play") return;
   const i = pick(panel, x, y);
-  if (i >= 0 && state.found.has(i)) { say("Sudah ketemu — gratis."); draw(); return; }
+  if (i >= 0 && state.found.has(i)) { say("Already found — free."); draw(); return; }
   if (i >= 0) {
     state.found.add(i); state.combo++;
     const gain = 100 + (state.combo - 1) * 20;
     state.score += gain; sfx.found();
-    say(`Ketemu! ${scene().diffs[i].label} (+${gain})`);
+    say(`Found! ${scene().diffs[i].label} (+${gain})`);
     if (remaining() === 0) {
       const bonus = Math.ceil(state.timeLeft) * 2;
       state.score += bonus; sfx.clear();
       if (state.scene === SCENES.length - 1) { state.phase = "won"; }
       else { state.phase = "clear"; setTimeout(() => { if (state.phase === "clear") startScene(state.scene + 1); }, shot ? 0 : 2400); }
-      say(`Adegan bersih! Bonus waktu +${bonus}`, 4000);
+      say(`Scene clear! Time bonus +${bonus}`, 4000);
     }
   } else {
     state.mistakes++; state.combo = 0;
     state.score = Math.max(0, state.score - 25);
     state.timeLeft = Math.max(0, state.timeLeft - 5);
-    sfx.miss(); say("Meleset! −25 poin, −5 detik");
+    sfx.miss(); say("Miss! −25 points, −5 seconds");
     if (state.timeLeft <= 0) state.phase = "lost";
   }
   draw();
@@ -104,7 +104,7 @@ function useHint() {
   if (!left.length) return;
   state.hintIdx = left[0]; state.hintUntil = performance.now() + 2600;
   state.score = Math.max(0, state.score - 50); sfx.hint();
-  say("Petunjuk: cincin berdenyut di kedua panel (−50)");
+  say("Hint: pulsing ring on both panels (−50)");
   draw();
 }
 
@@ -141,11 +141,11 @@ function draw() {
   ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H);
   // HUD atas
   ctx.fillStyle = "#2a1608"; ctx.fillRect(0, 0, W, HUD);
-  text("WARUNG KOPI PASAR PAGI", 24, 32, 30, GOLD, "left");
-  text(`${scene().title} · ${state.scene + 1}/${SCENES.length}`, 470, 32, 24, CREAM, "left");
+  text("MORNING MARKET COFFEE STALL", 24, 32, 24, GOLD, "left");
+  
   // Counter sisa raksasa di tengah-kanan
   rr(742, 6, 210, 52, 14, RED);
-  text(`SISA ${remaining()}`, 847, 33, 38, CREAM);
+  text(`LEFT ${remaining()}`, 847, 33, 38, CREAM);
   text(`⏱ ${fmtTime(state.timeLeft)}`, 1030, 32, 30, state.timeLeft <= 20 ? "#ff8a70" : CREAM);
   text(`★ ${state.score}`, 1180, 32, 28, GOLD);
   // Panel
@@ -183,16 +183,25 @@ function draw() {
   // Bar bawah: pesan + bantuan
   ctx.fillStyle = "#2a1608"; ctx.fillRect(0, 740, W, 60);
   const msg = performance.now() < state.messageUntil ? state.message : scene().sub;
-  text(msg, 24, 770, 25, CREAM, "left");
-  text("Klik perbedaan · H petunjuk · R ulang · P jeda · panah+Enter keyboard", 1256, 770, 20, "#d9b98a", "right", "normal");
+  text(msg, 24, 762, 24, CREAM, "left");
+  const foundNames = [...state.found].sort((a, b) => a - b)
+    .map((i) => `${i + 1} ${scene().diffs[i].label.split(" /")[0]}`).join("  ·  ");
+  text(state.found.size ? `Found: ${foundNames}` : "Found: —", 24, 788, 17, GOLD, "left", "normal");
+  for (let i = 0; i < SCENES.length; i++) {
+    ctx.beginPath(); ctx.arc(545 + i * 36, 32, 12, 0, Math.PI * 2);
+    ctx.fillStyle = i < state.scene ? TEAL : i === state.scene ? GOLD : "#5a3a22"; ctx.fill();
+    text(String(i + 1), 545 + i * 36, 33, 14, i === state.scene ? INK : CREAM);
+  }
+  if (state.combo >= 2) text(`COMBO x${state.combo}`, 847, 57, 15, GOLD);
+  text("Click a difference · H hint · R restart · P pause · arrows+Enter", 1256, 770, 20, "#d9b98a", "right", "normal");
   // Overlay fase
   if (state.phase === "clear" || state.phase === "won" || state.phase === "lost" || state.phase === "paused") {
     ctx.fillStyle = "rgba(42,22,8,0.72)"; ctx.fillRect(0, HUD, W, H - HUD);
     const lines = {
-      clear: [`${scene().title} bersih!`, `Skor ${state.score} — adegan berikutnya…`],
-      won: [`Warung tutup, semua ketemu! Nilai ${grade()}`, `Skor akhir ${state.score} · meleset ${state.mistakes}× · Enter main lagi`],
-      lost: ["Waktu habis — kopi keburu dingin.", `Skor ${state.score} · R ulangi adegan ini`],
-      paused: ["Jeda — seruput dulu.", "P lanjut"],
+      clear: [`${scene().title} clear!`, `Score ${state.score} — next scene…`],
+      won: [`Stall closed, all found! Grade ${grade()}`, `Final score ${state.score} · ${state.mistakes} misses · Enter to play again`],
+      lost: ["Time up — the coffee went cold.", `Score ${state.score} · R retries this scene`],
+      paused: ["Paused — take a sip.", "P to resume"],
     }[state.phase];
     rr(340, 320, 600, 170, 24, CREAM);
     text(lines[0], 640, 378, 40, INK);
@@ -246,15 +255,15 @@ window.addEventListener("keydown", (ev) => {
 // Mode screenshot deterministik: state legal dari engine, timer beku.
 if (shot) {
   const presets = {
-    cover: { scene: 0, found: [0, 2, 3], score: 340, time: 118 },
-    gerobak: { scene: 1, found: [0, 5], score: 860, time: 104 },
-    etalase: { scene: 3, found: [0, 3, 6], score: 2140, time: 96 },
-    teras: { scene: 4, found: [3, 8], score: 2980, time: 121 },
+    cover: { scene: 0, found: [0, 1, 2, 6], score: 460, time: 118 },
+    cart: { scene: 1, found: [0, 5], score: 860, time: 104 },
+    snacks: { scene: 3, found: [0, 3, 6], score: 2140, time: 96 },
+    terrace: { scene: 4, found: [3, 8], score: 2980, time: 121 },
   };
   const pr = presets[shot] || presets.cover;
   state.scene = pr.scene; state.found = new Set(pr.found);
-  state.score = pr.score; state.timeLeft = pr.time; state.levelStartScore = pr.score;
-  say(`${SCENES[pr.scene].title} — sisa ${remaining()} perbedaan`, 60000);
+  state.score = pr.score; state.timeLeft = pr.time; state.combo = pr.found.length; state.levelStartScore = pr.score;
+  say(`${SCENES[pr.scene].title} — ${remaining()} differences left`, 60000);
 }
 draw();
 requestAnimationFrame(tick);

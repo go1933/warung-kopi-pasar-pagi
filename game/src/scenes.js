@@ -1,9 +1,8 @@
-// scenes.js — lima adegan Warung Kopi Pasar Pagi, digambar penuh sebagai SVG
-// dari kode (tanpa berkas gambar). Setiap adegan punya tepat 9 perbedaan makro:
-// objek hilang/muncul, jumlah berubah, posisi/bentuk berubah, atau bidang warna
-// besar yang selalu dipasangkan perubahan bentuk/jumlah agar terbaca grayscale.
-// Registry perbedaan (x,y = pusat, w,h = bbox pada kanvas panel 620x660) adalah
-// satu-satunya sumber kebenaran untuk pelukis, penanda, dan uji klik.
+// scenes.js — five Morning Market Coffee Stall scenes, drawn entirely as
+// SVG from code (no image files). Each scene has exactly 9 macro differences:
+// object appears/vanishes, big color change, word change, count change.
+// The difference registry (x,y = center, w,h = bbox on the 620x660 panel)
+// is the single source every marker, hint and test reads.
 
 export const PANEL_W = 620;
 export const PANEL_H = 660;
@@ -120,7 +119,7 @@ function paintMejaDepan(b, p) {
   s += R(0, 54, 620, 10, 0, INK, "none", 0);
   // Papan menu (perbedaan 2: kata + warna papan)
   s += R(215, 78, 190, 92, 12, b ? "#1f6f6b" : "#38220f") + R(227, 90, 166, 68, 8, "none", PAPER, 3);
-  s += T(310, 140, b ? "TEH" : "KOPI", 52, PAPER);
+  s += T(310, 140, b ? "TEA" : "COFFEE", 40, PAPER);
   // Lampu gantung kiri (perbedaan 1: menyala/padam)
   s += lampuGantung(92, 138, 1.05, !b);
   // Jendela kanan (perbedaan 9: tirai terbuka/tertutup)
@@ -200,7 +199,7 @@ function paintGerobak(b, p) {
   s += shadow(312, 566, 220);
   s += R(128, 330, 368, 150, 14, "#1f6f6b") + R(128, 330, 368, 34, 14, "#175550");
   // Papan nama (perbedaan 6: kata)
-  s += R(222, 386, 180, 66, 10, PAPER) + T(312, 434, b ? "SOTO" : "KOPI", 46, "#38220f");
+  s += R(222, 386, 180, 66, 10, PAPER) + T(312, 434, b ? "SOUP" : "COFFEE", 40, "#38220f");
   // Etalase kaca + stoples di atas gerobak
   s += R(150, 252, 150, 82, 10, "#cfe8e2") + stoples(196, 292, 0.62, "#c94f38", "#d99a4e") + stoples(258, 292, 0.62, "#f4b942", "#b5713a");
   // Teko di gerobak (perbedaan 7: hilang)
@@ -250,7 +249,7 @@ function paintInterior(b, p) {
   s += C(502, 128, 7, INK, "none", 0);
   // Kalender (perbedaan 4: angka + warna)
   s += R(288, 128, 92, 118, 8, PAPER) + R(288, 128, 92, 34, 8, b ? "#2a6fb5" : "#c94f38");
-  s += T(334, 222, b ? "25" : "16", 58, "#38220f") + T(334, 154, "DES", 22, "#fff3d6");
+  s += T(334, 222, b ? "25" : "16", 58, "#38220f") + T(334, 154, "DEC", 22, "#fff3d6");
   // Jendela kiri + tanaman (perbedaan 6: bunga hilang) — jendela di kanan bawah jam
   s += R(438, 238, 140, 150, 10, "#ffe3ae") + C(540, 278, 24, "#ffd95e") + awan(492, 330, 0.6, "#ffffff");
   s += L(508, 238, 508, 388, INK, 4) + L(438, 313, 578, 313, INK, 4);
@@ -309,7 +308,7 @@ function paintEtalase(b, p) {
   let s = `<defs>${grad(p, "glass", [[0, "#dff2ec"], [1, "#b7ddd2"]])}${grad(p, "wood", [[0, "#8a5a33"], [1, "#6b3f1f"]])}</defs>`;
   s += R(0, 0, 620, 660, 0, "#f6c177", "none", 0);
   // Papan atas etalase + lampu (perbedaan 9: satu bohlam padam)
-  s += R(24, 36, 572, 74, 16, "#1f6f6b") + T(310, 88, "GORENGAN PANAS", 44, "#fff3d6");
+  s += R(24, 36, 572, 74, 16, "#1f6f6b") + T(310, 88, "HOT SNACKS", 44, "#fff3d6");
   s += L(96, 110, 96, 140, INK, 4) + L(524, 110, 524, 140, INK, 4);
   s += C(96, 162, 24, "#ffe27a") + `<circle cx="96" cy="162" r="44" fill="#ffd95e" opacity="0.3"/>`;
   if (!b) s += C(524, 162, 24, "#ffe27a") + `<circle cx="524" cy="162" r="44" fill="#ffd95e" opacity="0.3"/>`;
@@ -332,7 +331,7 @@ function paintEtalase(b, p) {
   for (let i = 0; i < sheets; i++) s += gorengan(140, 500 - i * 21, 0.95, "sheet", i % 2 ? "#e8b96a" : "#d99a4e");
   // Tag harga (perbedaan 7: angka)
   s += L(322, 382, 322, 404, INK, 4) + R(258, 404, 128, 74, 12, b ? "#2a6fb5" : "#c94f38")
-    + T(322, 456, b ? "2RB" : "5RB", 48, "#fff3d6");
+    + T(322, 456, b ? "2K" : "5K", 48, "#fff3d6");
   // Capitan kanan (perbedaan 5: hilang)
   if (!b) {
     s += P("M 500 420 L 556 520 L 534 532 L 486 436 Z", "#b8c4cc") + P("M 548 420 L 506 528 L 484 516 L 524 410 Z", "#93a5b1")
@@ -424,8 +423,8 @@ function paintTerasSenja(b, p) {
   });
   // Perbedaan 3: papan oval BUKA vs papan persegi SENJA
   s += L(515, 0, 515, 66, INK, 5);
-  if (!b) s += E(515, 115, 76, 50, "#1f6f6b") + E(515, 115, 64, 39, "none", PAPER, 3) + T(515, 132, "BUKA", 40, PAPER);
-  else s += R(441, 68, 148, 94, 10, "#38220f") + R(453, 80, 124, 70, 7, "none", PAPER, 3) + T(515, 128, "SENJA", 38, PAPER);
+  if (!b) s += E(515, 115, 76, 50, "#1f6f6b") + E(515, 115, 64, 39, "none", PAPER, 3) + T(515, 132, "OPEN", 38, PAPER);
+  else s += R(441, 68, 148, 94, 10, "#38220f") + R(453, 80, 124, 70, 7, "none", PAPER, 3) + T(515, 128, "DUSK", 38, PAPER);
   // Pohon pisang kanan (perbedaan 5: tandan buah hilang)
   s += P("M 540 452 Q 528 340 544 238 L 562 238 Q 556 350 572 452 Z", "#4c7a35");
   for (const [lx, ly, rot] of [[486, 214, -32], [548, 188, -6], [606, 218, 30], [500, 252, -52], [600, 262, 52]]) {
@@ -477,86 +476,99 @@ const D = (id, label, x, y, w, h) => ({ id, label, x, y, w, h });
 
 export const SCENES = [
   {
-    id: "meja-depan", title: "Meja Depan", sub: "Counter pagi, teko pertama mendidih",
+    id: "front-counter", title: "Front Counter", sub: "Morning counter — the first kettle is boiling",
     paint: paintMejaDepan, time: 150,
     diffs: [
-      D("lampu", "Lampu gantung menyala / padam", 92, 130, 140, 160),
-      D("papan-menu", "Papan menu KOPI / TEH", 310, 124, 196, 98),
-      D("jendela", "Tirai jendela terbuka / tertutup", 523, 152, 128, 146),
-      D("stoples", "Stoples ketiga ada / hilang", 280, 262, 82, 124),
-      D("pisang", "Tandan pisang 5 / 3 buah", 392, 282, 104, 120),
-      D("teko", "Teko merah tutup bulat / biru tutup segitiga", 128, 355, 220, 174),
-      D("kucing", "Kucing di counter ada / hilang", 526, 365, 156, 180),
-      D("keranjang-roti", "Keranjang roti penuh / kosong", 114, 610, 140, 100),
-      D("gelas-depan", "Gelas kopi depan ada / hilang", 322, 530, 110, 180),
+      D("lampu", "Hanging lamp lit / dark", 92, 130, 140, 160),
+      D("papan-menu", "Menu board COFFEE / TEA", 310, 124, 196, 98),
+      D("jendela", "Window curtains open / closed", 523, 152, 128, 146),
+      D("stoples", "Third jar present / gone", 280, 262, 82, 124),
+      D("pisang", "Banana bunch 5 / 3", 392, 282, 104, 120),
+      D("teko", "Red round-lid / blue triangle-lid kettle", 128, 355, 220, 174),
+      D("kucing", "Counter cat present / gone", 526, 365, 156, 180),
+      D("keranjang-roti", "Bread basket full / empty", 114, 610, 140, 100),
+      D("gelas-depan", "Front coffee glass present / gone", 322, 530, 110, 180),
     ],
   },
   {
-    id: "gerobak", title: "Gerobak Pasar", sub: "Payung warna-warni di tepi jalan",
+    id: "coffee-cart", title: "Coffee Cart", sub: "A striped umbrella at the edge of the road",
     paint: paintGerobak, time: 150,
     diffs: [
-      D("payung", "Tengah payung gerobak merah-krem / biru", 312, 148, 152, 132),
-      D("burung", "Burung di kabel 3 / 1 ekor", 475, 130, 170, 64),
-      D("buah-pohon", "Buah di pohon ada / hilang", 555, 305, 120, 130),
-      D("teko-gerobak", "Teko di gerobak / gelas kopi", 410, 282, 148, 136),
-      D("papan-nama", "Papan nama KOPI / SOTO", 312, 419, 188, 74),
-      D("ember", "Ember biru / karung", 80, 535, 90, 160),
-      D("roda", "Roda besar berjari-jari / solid", 196, 522, 120, 120),
-      D("kucing-gerobak", "Kucing bawah gerobak ada / hilang", 335, 540, 140, 150),
-      D("bangku", "Bangku panjang ada / hilang", 524, 540, 160, 140),
+      D("payung", "Umbrella center red-cream / blue", 312, 148, 152, 132),
+      D("burung", "Birds on the wire 3 / 1", 475, 130, 170, 64),
+      D("buah-pohon", "Tree fruit present / gone", 555, 305, 120, 130),
+      D("teko-gerobak", "Cart kettle / coffee glass", 410, 282, 148, 136),
+      D("papan-nama", "Sign COFFEE / SOUP", 312, 419, 188, 74),
+      D("ember", "Blue bucket / sack", 80, 535, 90, 160),
+      D("roda", "Big wheel spoked / solid", 196, 522, 120, 120),
+      D("kucing-gerobak", "Cat under cart present / gone", 335, 540, 140, 150),
+      D("bangku", "Long bench present / gone", 524, 540, 160, 140),
     ],
   },
   {
-    id: "interior", title: "Ruang Dalam", sub: "Kipas berputar, radio menyala",
+    id: "inside", title: "Inside the Stall", sub: "Fan turning, radio playing",
     paint: paintInterior, time: 150,
     diffs: [
-      D("kipas", "Kipas langit-langit 3 / 4 bilah", 196, 68, 280, 110),
-      D("jam", "Jarum jam dinding berubah arah", 502, 128, 120, 120),
-      D("kalender", "Kalender 16 / 25", 334, 187, 100, 126),
-      D("radio", "Radio / tumpukan buku", 125, 305, 210, 190),
-      D("stoples-rak", "Stoples ketiga di rak ada / hilang", 452, 374, 76, 104),
-      D("bunga", "Bunga tanaman jendela ada / hilang", 524, 372, 64, 76),
-      D("kursi", "Kursi bersandaran / bangku tanpa sandaran", 162, 490, 120, 90),
-      D("lampu-meja", "Lampu meja menyala / padam", 507, 505, 130, 150),
-      D("kucing-tidur", "Kucing tidur di karpet ada / hilang", 150, 595, 190, 110),
+      D("kipas", "Ceiling fan 3 / 4 blades", 196, 68, 280, 110),
+      D("jam", "Wall clock hands moved", 502, 128, 120, 120),
+      D("kalender", "Calendar 16 / 25", 334, 187, 100, 126),
+      D("radio", "Radio / stack of books", 125, 305, 210, 190),
+      D("stoples-rak", "Third shelf jar present / gone", 452, 374, 76, 104),
+      D("bunga", "Window plant flowers present / gone", 524, 372, 64, 76),
+      D("kursi", "Chair with back / backless stool", 162, 490, 120, 90),
+      D("lampu-meja", "Table lamp lit / dark", 507, 505, 130, 150),
+      D("kucing-tidur", "Sleeping rug cat present / gone", 150, 595, 190, 110),
     ],
   },
   {
-    id: "etalase", title: "Etalase Gorengan", sub: "Masih panas, baru diangkat",
+    id: "snack-case", title: "Snack Case", sub: "Still hot, fresh from the wok",
     paint: paintEtalase, time: 150,
     diffs: [
-      D("bohlam", "Bohlam kanan menyala / padam", 524, 162, 96, 96),
-      D("pisang-goreng", "Pisang goreng 4 / 2 potong", 140, 295, 204, 120),
-      D("bakwan", "Bakwan ada / hilang", 322, 295, 120, 130),
-      D("tahu", "Tahu segitiga / bulat", 500, 296, 120, 130),
-      D("tempe", "Tempe mendoan 3 / 5 lembar", 140, 465, 140, 170),
-      D("tag-harga", "Tag harga 5RB / 2RB", 322, 441, 128, 74),
-      D("capitan", "Capitan ada / hilang", 515, 475, 140, 140),
-      D("piring", "Tumpukan piring 3 / 1", 128, 605, 150, 90),
-      D("sambal", "Sambal merah+cabai / hijau", 322, 600, 170, 120),
+      D("bohlam", "Right bulb lit / dark", 524, 162, 104, 104),
+      D("pisang-goreng", "Fried bananas 4 / 2", 140, 295, 204, 120),
+      D("bakwan", "Veggie fritters present / gone", 322, 295, 120, 130),
+      D("tahu", "Tofu triangle / round", 500, 296, 120, 130),
+      D("tempe", "Tempeh slices 3 / 5", 140, 465, 140, 170),
+      D("tag-harga", "Price tag 5K / 2K", 322, 441, 136, 82),
+      D("capitan", "Tongs present / gone", 515, 475, 140, 148),
+      D("piring", "Plate stack 3 / 1", 128, 605, 156, 96),
+      D("sambal", "Chili sauce red / green", 322, 600, 178, 120),
     ],
   },
   {
-    id: "teras-senja", title: "Teras Senja", sub: "Kopi terakhir sebelum pasar tutup",
+    id: "dusk-terrace", title: "Dusk Terrace", sub: "Last coffee before the market closes",
     paint: paintTerasSenja, time: 150,
     diffs: [
-      D("matahari", "Matahari / bulan sabit", 100, 105, 160, 160),
-      D("lampu-untai", "Lampu untaian 5 / 2 menyala", 310, 105, 250, 110),
-      D("papan-buka", "Papan oval BUKA / persegi SENJA", 515, 115, 160, 110),
-      D("lentera", "Lentera bulat menyala / persegi padam", 330, 255, 140, 150),
-      D("tandan", "Tandan pisang ada / hilang", 520, 285, 140, 160),
-      D("sepeda", "Sepeda / tumpukan peti", 135, 350, 240, 160),
-      D("teko-teras", "Teko merah tutup bulat / biru tutup segitiga", 242, 505, 180, 150),
-      D("gelas-teras", "Gelas kopi beruap ada / hilang", 400, 500, 96, 180),
-      D("kucing-teras", "Kucing teras ada / hilang", 535, 555, 170, 180),
+      D("matahari", "Sun / crescent moon", 100, 105, 160, 160),
+      D("lampu-untai", "String lights 5 / 2 lit", 310, 105, 250, 110),
+      D("papan-buka", "Oval OPEN / square DUSK sign", 515, 115, 160, 110),
+      D("lentera", "Round lit / square dark lantern", 330, 255, 140, 150),
+      D("tandan", "Banana bunch present / gone", 520, 285, 140, 160),
+      D("sepeda", "Bicycle / stack of crates", 135, 350, 240, 160),
+      D("teko-teras", "Red round-lid / blue triangle-lid kettle", 242, 505, 180, 150),
+      D("gelas-teras", "Steaming coffee glass present / gone", 400, 500, 96, 180),
+      D("kucing-teras", "Terrace cat present / gone", 535, 555, 170, 180),
     ],
   },
 ];
 
 /** SVG satu panel adegan; variant false = asli, true = berbeda. */
+// Identical foreground dressing in both variants (de-grid): side vines,
+// corner crates and a woven rug fringe break the flat band layout without
+// touching any difference region's changed pixels.
+const DRESSING =
+  '<path d="M6 0 Q14 90 6 180 Q14 270 6 360" fill="none" stroke="#4c7a35" stroke-width="5"/>'
+  + '<circle cx="12" cy="60" r="9" fill="#5d9142"/><circle cx="10" cy="150" r="11" fill="#4c7a35"/>'
+  + '<circle cx="12" cy="245" r="9" fill="#5d9142"/><circle cx="10" cy="335" r="11" fill="#4c7a35"/>'
+  + '<path d="M614 0 Q606 90 614 180 Q606 270 614 360" fill="none" stroke="#4c7a35" stroke-width="5"/>'
+  + '<circle cx="608" cy="60" r="9" fill="#5d9142"/><circle cx="610" cy="150" r="11" fill="#4c7a35"/>'
+  + '<circle cx="608" cy="245" r="9" fill="#5d9142"/><circle cx="610" cy="335" r="11" fill="#4c7a35"/>'
+  + '<rect x="0" y="646" width="620" height="14" fill="#8a3b2e"/>'
+  + '<path d="M0 646 L40 660 L80 646 L120 660 L160 646 L200 660 L240 646 L280 660 L320 646 L360 660 L400 646 L440 660 L480 646 L520 660 L560 646 L600 660 L620 650 L620 660 L0 660 Z" fill="#c94f38"/>';
+
 export function sceneSvg(scene, variant, prefix) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="620" height="660" viewBox="0 0 620 660" role="img" `
-    + `aria-label="${scene.title} ${variant ? "versi berbeda" : "versi asli"}">${scene.paint(variant, prefix)}</svg>`;
+    + `aria-label="${scene.title} ${variant ? "changed version" : "original version"}">${scene.paint(variant, prefix)}${DRESSING}</svg>`;
 }
 
 /** Perbedaan yang memuat titik panel (x,y), atau null. Bbox tidak tumpang tindih. */
